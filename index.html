@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Varco pre-screening antiriciclaggio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Varco - Pre-screening antiriciclaggio: il pre-screening antiriciclaggio per gli studi commercialisti. Meno ore sui controlli periodici, la valutazione resta al professionista.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1428);--ink:light-dark(#0b1a33,#e8eefb);--soft:light-dark(#4a5a75,#a9b6cf);
+--navy:#0b1a33;--blue:#2f6bff;--blue2:light-dark(#1f55db,#7ea2ff);--pale:light-dark(#eef3ff,#111f3d);
+--line:light-dark(#dbe3f1,#22335a);--card:light-dark(#ffffff,#0f1d38);--red:#d93a3a;--amber:#d98a00;--green:#18a058}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:var(--blue2)}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em;letter-spacing:-.015em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+h3{font-size:19px;font-weight:700;line-height:1.3}
+p{margin:0 0 1em;max-width:66ch}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid transparent;font-size:16px;cursor:pointer}
+.btn.p{background:var(--blue);color:#fff}
+.btn.p:hover{background:#1f55db}
+.btn.g{border-color:rgba(255,255,255,.35);color:#fff}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #9bb8ff;outline-offset:2px}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding-inline:max(5vw,16px);border-bottom:1px solid rgba(255,255,255,.08)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:18px}
+.logo svg{flex:none}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{color:#c9d5ee;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
+nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
+@media(max-width:760px){nav a:not(.cta){display:none}}
+nav .cta{background:var(--blue);color:#fff}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;padding-top:clamp(36px,5vw,72px);padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:end}
+@media(max-width:940px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero .txt{padding-bottom:clamp(36px,5vw,72px)}
+.hero p{color:#c9d5ee;font-size:18px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 18px}
+.hero small{color:#8fa1c4;font-size:14px;display:block}
+
+/* app mockup */
+.app{background:#f3f5f9;color:#0b1a33;border-radius:14px 14px 0 0;box-shadow:0 -10px 60px rgba(47,107,255,.25);display:grid;grid-template-columns:150px minmax(0,1fr);overflow:hidden;font-size:13px;line-height:1.4;border:1px solid #23365e;border-bottom:0}
+.app .side{background:#0e1f3d;color:#c9d5ee;padding:14px 10px;display:flex;flex-direction:column;gap:4px}
+.app .side b{color:#fff;font-size:13px;display:flex;gap:7px;align-items:center;margin-bottom:10px}
+.app .side span{padding:7px 9px;border-radius:7px}
+.app .side .on{background:#1d3563;color:#fff}
+.app .main{padding:16px;display:grid;gap:10px}
+.app .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.app .top strong{font-size:16px}
+.pill{border-radius:99px;padding:3px 10px;font-weight:600;font-size:12px;white-space:nowrap}
+.app .card{background:#fff;border:1px solid #e1e6ef;border-radius:10px;padding:12px}
+.app .op{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.app .op strong{font-size:14px}
+.app .meta{color:#5d6b84;font-size:12px}
+.app .why{background:#f6f8fc;border:1px solid #e6eaf2;border-radius:6px;padding:6px 8px;margin-top:6px}
+.app .mot{display:grid;gap:4px;margin-top:6px;color:#2f6bff;font-size:12px}
+.app .bar{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.app .bar span{border:1px solid #d5dbe7;border-radius:7px;padding:7px 12px;background:#fff;font-weight:600}
+.app .bar .go{background:#2f6bff;color:#fff;border-color:#2f6bff}
+.prog{height:6px;border-radius:9px;background:#e3e9f5;overflow:hidden}.prog i{display:block;height:100%;width:33%;background:#2f6bff}
+@media(max-width:520px){.app{grid-template-columns:minmax(0,1fr)}.app .side{display:none}}
+
+/* numbers strip */
+.strip{background:var(--blue);color:#fff;padding-block:26px;padding-inline:max(5vw,16px)}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.strip div div{font-size:15px;color:#e1e9ff}
+.strip strong{font-size:clamp(22px,2.6vw,30px);display:block;line-height:1.15}
+@media(max-width:700px){.strip .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);margin-top:28px;counter-reset:s}
+.steps>div{border-top:3px solid var(--blue);padding-top:18px}
+.steps .n{font-size:44px;font-weight:800;color:var(--blue2);line-height:1}
+@media(max-width:800px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* checks */
+.alt{background:var(--pale)}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:26px}
+.checks div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.checks p{color:var(--soft);font-size:15px;margin:0}
+.ref{font-size:13px;color:var(--soft);margin-top:18px}
+
+/* two col */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+ul.ok,ul.no{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+ul.ok li,ul.no li{padding-left:30px;position:relative}
+ul.ok li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.4'/%3E%3C/svg%3E") center/14px no-repeat}
+ul.no li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 6l8 8M14 6l-8 8' fill='none' stroke='white' stroke-width='2.4'/%3E%3C/svg%3E") center/12px no-repeat}
+.note{border-left:4px solid var(--blue);background:var(--pale);padding:16px 18px;border-radius:0 10px 10px 0;margin-top:22px}
+
+/* plans */
+.dark{background:var(--navy);color:#fff}
+.dark p{color:#c9d5ee}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.plans>div{background:#12264a;border:1px solid #23406f;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.plans .hl{background:#fff;color:var(--navy);border-color:#fff}
+.plans .hl p,.plans .hl li{color:#4a5a75}
+.plans ul{margin:6px 0 0;padding-left:18px;color:#c9d5ee;font-size:15px}
+.plans .tag{font-size:13px;font-weight:600;color:var(--blue2)}
+.plans .hl .tag{color:#1f55db}
+@media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;min-height:44px;display:flex;align-items:center;list-style:none;gap:10px}
+summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--blue2)}
+details[open] summary::after{content:"−"}
+details p{color:var(--soft)}
+
+/* contact */
+.mail{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px)}
+form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px)}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input,textarea,select{font:inherit;font-size:16px;padding:11px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
+#esito{display:none;background:var(--pale);border-radius:10px;padding:14px}
+footer{background:#071022;color:#8fa1c4;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
+footer p{margin:0 0 .6em}
+@media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="Varco, inizio pagina">
+   <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2f6bff"/><path d="M16 6l8 3v6c0 5-3.4 8.6-8 10.5C11.4 23.6 8 20 8 15V9z" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M12.2 15.6l2.7 2.7 5-5.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+   <span>Varco <small style="font-weight:500;color:#8fa1c4;font-size:13px">Pre-screening antiriciclaggio</small></span>
+  </a>
+  <nav>
+   <a href="#come">Come funziona</a>
+   <a href="#controlli">Cosa controlla</a>
+   <a href="#limiti">Cosa non fa</a>
+   <a href="#licenze">Licenze</a>
+   <a href="#faq">Domande</a>
+   <a class="cta" href="#contatti">Richiedi una demo</a>
+  </nav>
+ </div>
+</header>
+
+<section class="band hero" id="top">
+ <div class="wrap">
+  <div class="txt">
+   <h1>I controlli antiriciclaggio sui clienti, in minuti invece che in giornate</h1>
+   <p>Varco elabora in automatico i documenti contabili dei tuoi clienti e ti mette davanti solo le operazioni da guardare. Tu valuti, il programma documenta.</p>
+   <div class="acts">
+    <a class="btn p" href="#contatti">Richiedi una demo gratuita</a>
+    <a class="btn g" href="#come">Come funziona</a>
+   </div>
+   <small>Pensato per gli studi commercialisti. Funziona su Windows, i dati restano nel tuo studio.</small>
+  </div>
+
+  <div class="app" role="img" aria-label="Schermata di esempio del programma: clienti elaborati e voci da valutare">
+   <div class="side">
+    <b><svg width="18" height="18" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#2f6bff"/><path d="M12.2 15.6l2.7 2.7 5-5.2" fill="none" stroke="#fff" stroke-width="2.6"/></svg>Varco</b>
+    <span class="on">Tutti i clienti</span><span>Elabora documenti</span><span>Registro valutazioni</span>
+   </div>
+   <div class="main">
+    <div class="top"><strong>Elaborazione completata</strong><span class="pill" style="background:#e7efff;color:#1f55db">24 clienti elaborati</span></div>
+    <div class="prog"><i></i></div>
+    <div class="card">
+     <div class="op"><strong>Officine Meridiane Srl</strong><span class="pill" style="background:#fdeaea;color:#c62828">Da valutare</span></div>
+     <div class="meta">9.800,00 € · 14/06/2026</div>
+     <div class="why"><b>Perché è segnalata:</b> operazione collegata a un indicatore di anomalia UIF.</div>
+    </div>
+    <div class="card">
+     <b>Registro valutazioni</b>
+     <div class="mot"><span>Bianchi Commercio Snc · valutata e archiviata · 12/12/2026</span><span>Rossi Impianti Srl · valutata e archiviata · 12/12/2026</span></div>
+    </div>
+    <div class="bar"><span>Altre 5 voci da valutare</span><span class="go">Valuta</span></div>
+    <div class="meta">Dati di esempio, aziende inventate.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="strip">
+ <div class="wrap">
+  <div><strong>Tutti i clienti in una schermata</strong><div>Un pulsante elabora l'intero portafoglio</div></div>
+  <div><strong>Solo le voci da guardare</strong><div>Il resto lo scarta il programma</div></div>
+  <div><strong>Registro sempre pronto</strong><div>Ogni valutazione resta documentata</div></div>
+ </div>
+</section>
+
+<section class="band" id="come">
+ <div class="wrap">
+  <h2>Tre passi, e il lavoro dell'operatore si riduce al giudizio</h2>
+  <p>I controlli periodici sulla clientela sono obbligatori ma non si fanno pagare. Varco toglie la parte ripetitiva e lascia all'operatore il giudizio.</p>
+  <div class="steps">
+   <div><div class="n">1</div><h3>Carichi i documenti</h3><p>I documenti contabili di tutti i clienti, insieme.</p></div>
+   <div><div class="n">2</div><h3>Premi "Elabora tutte"</h3><p>Il programma lavora da solo e ti dice quanto c'è da guardare.</p></div>
+   <div><div class="n">3</div><h3>Valuti</h3><p>Solo le operazioni segnalate. Ogni decisione finisce nel registro.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="controlli">
+ <div class="wrap">
+  <h2>Cosa controlla</h2>
+  <p>Varco confronta le operazioni dei clienti con gli indicatori di anomalia pubblicati dalla UIF per i professionisti, e ogni avviso dice a quale riferimento si collega. Niente scatole nere: i dettagli li vedi nella demo.</p>
+ </div>
+</section>
+
+<section class="band" id="limiti">
+ <div class="wrap two">
+  <div>
+   <h2>Cosa fa, e cosa resta a te</h2>
+   <p>Le Istruzioni UIF escludono le segnalazioni "automatiche" fatte solo perché si supera una soglia. Per questo Varco è uno strumento di pre-screening: prepara il lavoro, non decide al tuo posto.</p>
+   <div class="note">La valutazione e l'eventuale segnalazione di operazione sospetta restano del professionista, che le invia come sempre tramite i canali UIF. Il programma non comunica nulla all'esterno, nel rispetto del divieto di comunicazione al cliente.</div>
+  </div>
+  <div>
+   <h3>Fa</h3>
+   <ul class="ok">
+    <li>Ti mostra solo le operazioni da guardare</li>
+    <li>Tiene un registro delle valutazioni</li>
+    <li>Funziona sul PC dello studio: i dati dei clienti non vengono inviati a server esterni</li>
+   </ul>
+   <h3 style="margin-top:26px">Non fa</h3>
+   <ul class="no">
+    <li>Non invia segnalazioni né decide se un'operazione è sospetta</li>
+    <li>Non sostituisce l'adeguata verifica né l'autovalutazione del rischio dello studio</li>
+    <li>Non inventa indicatori che dalla contabilità non si possono vedere</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="licenze">
+ <div class="wrap">
+  <h2>Una licenza per studio, senza sorprese</h2>
+  <p>Le licenze saranno disponibili a breve. Intanto puoi vedere il programma al lavoro con una demo gratuita; i prezzi si concorderanno in base al numero di postazioni.</p>
+  <div class="plans">
+   <div><span class="tag">Per iniziare</span><h3>Demo guidata</h3><p>Una sessione online in cui vedi il programma al lavoro su aziende di prova.</p><ul><li>Gratuita</li><li>Circa 30 minuti</li></ul></div>
+   <div class="hl"><span class="tag">Consigliata</span><h3>Licenza studio</h3><p>Il programma installato sui PC dello studio, con gli aggiornamenti normativi.</p><ul><li>Canone annuale</li><li>Aggiornamenti normativi inclusi</li><li>Assistenza via email</li></ul></div>
+   <div><span class="tag">Più sedi</span><h3>Licenza multi-postazione</h3><p>Per studi associati e reti con più operatori o più sedi.</p><ul><li>Prezzo su misura</li><li>Attivazione per postazione</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap two">
+  <div>
+   <h2>Domande frequenti</h2>
+   <p>Se la tua domanda non è qui, scrivici: rispondiamo per email.</p>
+  </div>
+  <div>
+   <details><summary>Con quale gestionale funziona?</summary><p>Lavora sui documenti esportati dal gestionale contabile. Durante la demo verifichiamo insieme un file di prova del tuo gestionale.</p></details>
+   <details><summary>Serve un'installazione complicata?</summary><p>No. Un installatore per Windows controlla da solo i requisiti del PC al primo avvio e installa quello che manca.</p></details>
+   <details><summary>Dove finiscono i dati dei clienti?</summary><p>Restano nelle cartelle dello studio, sul tuo PC o sul tuo server. Il programma non li carica su servizi esterni.</p></details>
+   <details><summary>Il programma decide se segnalare?</summary><p>No. Ti indica le operazioni che meritano attenzione e il riferimento UIF, ma la valutazione è tua e resta documentata nel registro.</p></details>
+   <details><summary>Quanto tempo richiede ogni controllo?</summary><p>L'elaborazione è automatica. Il tempo dell'operatore dipende solo dalle voci da valutare.</p></details>
+   <details><summary>Chi offre l'assistenza?</summary><p>L'assistenza è via email all'indirizzo di supporto indicato nella licenza, non per telefono.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="contatti">
+ <div class="wrap two">
+  <div>
+   <h2>Vedi Varco al lavoro</h2>
+   <p>Ti proponiamo una data per una demo online gratuita di circa 30 minuti, su aziende di prova.</p>
+  </div>
+  <div class="mail">
+   <p><b>Scrivici per fissare la demo</b>, indicando studio, numero di operatori e gestionale contabile.</p>
+   <a class="btn p" href="mailto:vos.antiriciclaggio@gmail.com?subject=Richiesta%20demo%20Varco">Scrivi una email</a>
+   <p style="margin-top:14px">vos.antiriciclaggio@gmail.com</p>
+   <p style="margin-top:10px">Seguici su <a href="https://www.instagram.com/varco.antiriciclaggio/" target="_blank" rel="noopener">Instagram</a>, <a href="https://www.linkedin.com/company/varco-antiriciclaggio" target="_blank" rel="noopener">LinkedIn</a> e <a href="https://www.youtube.com/@varco.antiriciclaggio" target="_blank" rel="noopener">YouTube</a>.</p>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <div>
+   <p><b style="color:#fff">Varco</b> · software di pre-screening antiriciclaggio per studi professionali.</p>
+   <p>Strumento di supporto: la valutazione delle operazioni e l'eventuale segnalazione restano in capo al professionista obbligato.</p>
+   <p>Titolare: Varco S.r.l.s. costituenda · <a href="privacy.html">Privacy</a></p>
+  </div>
+  <div><p>Assistenza solo via email<br>vos.antiriciclaggio@gmail.com</p>
+   <p>Seguici su<br><a href="https://www.instagram.com/varco.antiriciclaggio/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/company/varco-antiriciclaggio" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.youtube.com/@varco.antiriciclaggio" target="_blank" rel="noopener">YouTube</a></p></div>
+ </div>
+</footer>
+
+</body>
+</html>
